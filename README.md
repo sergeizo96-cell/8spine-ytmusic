@@ -16,3 +16,14 @@ The cookie is your Google login. Keep it private. Signing out of the browser ses
 - `playlist:<id or URL>`: tracks in a playlist
 
 Test locally: `YTM_COOKIE='...' node test.js liked`
+
+## Full library in 8SPINE (Subsonic bridge)
+
+`server/server.js` exposes your YouTube Music account as a Subsonic server, so 8SPINE can
+browse and manage it: playlists, liked songs (as favourites), search and playback. Liking,
+creating, renaming, editing and deleting playlists in 8SPINE writes back to YouTube Music.
+
+- Config: `~/.config/ytmusic-subsonic/config.json` (port, username, password, cookie file,
+  `cookieFromBrowser` to keep the cookie fresh from a signed-in browser)
+- Service: `systemctl --user status ytmusic-subsonic`
+- Audio is downloaded with yt-dlp into `~/.cache/ytmusic-subsonic` (2 GB cap) and served from there.

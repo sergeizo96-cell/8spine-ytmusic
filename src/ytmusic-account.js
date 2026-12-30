@@ -172,6 +172,7 @@ function parseItem(r) {
     }
     return {
         id: videoId,
+        setVideoId: (r.playlistItemData && r.playlistItemData.playlistSetVideoId) || '',
         title: title,
         artist: artists.join(', ') || 'Unknown artist',
         album: album.name,
@@ -196,8 +197,11 @@ function continuationToken(data) {
 
 async function browseTracks(browseId, limit, context) {
     let data = await innertube('browse', { browseId: browseId }, context);
-    let tracks = parseTracks(data);
-    let token = continuationToken(data);
+    // Playlists also carry a "Suggestions" shelf; read only the playlist's own shelf.
+    const shelf = collect(data, 'musicPlaylistShelfRenderer', [])[0];
+    const scope = shelf || data;
+    let tracks = parseTracks(scope);
+    let token = continuationToken(scope);
     let pages = 0;
     while (token && tracks.length < limit && pages++ < 20) {
         data = await innertube('browse', { continuation: token }, context);
@@ -297,7 +301,8 @@ async function getTrackStreamUrl(trackId, quality, context) {
                     id: trackId,
                     audioQuality: f.bitrate >= 200000 ? 'HIGH' : 'NORMAL',
                     mimeType: f.mimeType.split(';')[0],
-                    bitrate: f.bitrate
+                    bitrate: f.bitrate,
+                    contentLength: Number(f.contentLength) || 0
                 }
             };
         } catch (e) {
@@ -339,5 +344,9 @@ return {
 
     searchTracks: searchTracks,
     getTrackStreamUrl: getTrackStreamUrl,
-    getPlaylist: getPlaylist
+    getPlaylist: getPlaylist,
+
+    // Used by the Subsonic bridge in server/; 8SPINE ignores it.
+    _internals: { innertube: innertube, collect: collect, runsText: runsText, parseTracks: parseTracks,
+        browseTracks: browseTracks, listPlaylists: listPlaylists, bestThumb: bestThumb }
 };
