@@ -1,0 +1,17 @@
+{
+  "category:modules": [
+    {
+      "id": "ytmusic-my-account",
+      "name": "YouTube Music (My Account)",
+      "download": "dist/ytmusic-account.8spine",
+      "version": "v1.0.0",
+      "type": "MODULE",
+      "author": "Sergei Bobrov",
+      "description": "Your YouTube Music library, liked songs, history and playlists. Search liked, history, library, playlists or playlist:<id>.",
+      "tags": ["YT MUSIC", "ACCOUNT", "AAC"],
+      "featured": false,
+      "trusted": false,
+      "nsfw": false
+    }
+  ]
+}
