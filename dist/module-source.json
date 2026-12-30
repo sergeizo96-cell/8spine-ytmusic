@@ -1,0 +1,35 @@
+{
+  "category:modules": [
+    {
+      "id": "ytmusic-my-account",
+      "name": "YOUTUBE MUSIC (MY ACCOUNT)",
+      "pkg": "com.8spine.module.ytmusic.my.account",
+      "file": "ytmusic-account.8spine",
+      "download": "ytmusic-account.8spine",
+      "version": "v1.0.0",
+      "code": 100,
+      "type": "MODULE",
+      "author": "Sergei Bobrov",
+      "description": "YOUR YOUTUBE MUSIC LIBRARY, LIKED SONGS, HISTORY AND PLAYLISTS. SEARCH ",
+      "tags": [
+        "YT MUSIC",
+        "ACCOUNT",
+        "AAC"
+      ],
+      "featured": false,
+      "trusted": false,
+      "nsfw": false,
+      "size": 14323,
+      "lang": "all",
+      "folder": "dist",
+      "sources": [
+        {
+          "name": "YOUTUBE MUSIC (MY ACCOUNT)",
+          "lang": "all",
+          "id": "ytmusic-my-account",
+          "baseUrl": "."
+        }
+      ]
+    }
+  ]
+}
